@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>为你着迷</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            background: #000; 
+            overflow: hidden; 
+            font-family: 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* 背景文字流动容器 */
+        .bg-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 200vh;
+            display: flex;
+            justify-content: space-around;
+            color: rgba(255, 100, 150, 0.3);
+            font-size: 16px;
+            animation: flow 20s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bg-text-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bg-text-column span {
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        .bg-text-column span:hover {
+            color: rgba(255, 150, 200, 0.7);
+            transform: scale(1.2);
+        }
+
+        /* 文字流动动画 */
+        @keyframes flow {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(0); }
+        }
+
+        /* 爱心+文字容器 */
+        .heart-container {
+            position: relative;
+            text-align: center;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 超大的闪烁爱心 */
+        .heart {
+            font-size: 600px; /* 放大5倍 */
+            color: #ff69b4;
+            animation: blink 1.5s ease-in-out infinite alternate;
+            text-shadow: 0 0 30px #ff1493, 0 0 60px #ff1493, 0 0 90px #ff1493;
+            line-height: 1;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 5;
+            filter: drop-shadow(0 0 20px rgba(255, 20, 147, 0.7));
+        }
+
+        /* 爱心闪烁动画 */
+        @keyframes blink {
+            0% { 
+                opacity: 0.7; 
+                transform: scale(0.95); 
+                text-shadow: 0 0 20px #ff1493, 0 0 40px #ff1493, 0 0 60px #ff1493;
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1.05); 
+                text-shadow: 0 0 40px #ff1493, 0 0 80px #ff1493, 0 0 120px #ff1493;
+            }
+        }
+
+        /* 中间文字 */
+        .text {
+            font-size: 48px;
+            color: #fff;
+            margin-top: 20px;
+            text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff69b4, 0 0 45px #ff1493;
+            animation: textGlow 2s ease-in-out infinite alternate;
+            position: relative;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+
+        @keyframes textGlow {
+            0% { 
+                text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff69b4, 0 0 45px #ff1493;
+                transform: scale(0.98);
+            }
+            100% { 
+                text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff69b4, 0 0 60px #ff1493;
+                transform: scale(1.02);
+            }
+        }
+
+        /* 添加内层爱心边框 */
+        .inner-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 650px;
+            height: 600px;
+            animation: heartbeat 3.5s ease-in-out infinite;
+            z-index: 4;
+            pointer-events: none;
+        }
+        
+        .inner-heart svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: rgba(255, 150, 200, 0.5);
+            stroke-width: 8;
+            filter: drop-shadow(0 0 15px #ff69b4);
+        }
+
+        /* 添加外发光效果 */
+        .heart-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 650px;
+            background: radial-gradient(circle, rgba(255,105,180,0.3) 0%, rgba(255,20,147,0.1) 40%, transparent 70%);
+            border-radius: 50%;
+            z-index: 2;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.9); }
+            50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .heart {
+                font-size: 500px;
+            }
+            .inner-heart {
+                width: 550px;
+                height: 500px;
+            }
+            .heart-glow {
+                width: 600px;
+                height: 550px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .heart {
+                font-size: 400px;
+            }
+            .inner-heart {
+                width: 450px;
+                height: 400px;
+            }
+            .heart-glow {
+                width: 500px;
+                height: 450px;
+            }
+            .text {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .heart {
+                font-size: 300px;
+            }
+            .inner-heart {
+                width: 350px;
+                height: 300px;
+            }
+            .heart-glow {
+                width: 400px;
+                height: 350px;
+            }
+            .text {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .heart {
+                font-size: 200px;
+            }
+            .inner-heart {
+                width: 230px;
+                height: 200px;
+            }
+            .heart-glow {
+                width: 280px;
+                height: 230px;
+            }
+            .text {
+                font-size: 22px;
+                padding: 8px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景流动文字 -->
+    <div class="bg-text" id="bgText"></div>
+
+    <!-- 外发光效果 -->
+    <div class="heart-glow"></div>
+
+    <!-- 中间爱心+文字 -->
+    <div class="heart-container">
+        <div class="heart">❤️</div>
+        <div class="text">做我女朋友吧</div>
+    </div>
+
+    <script>
+        // 生成背景随机文字
+        const bgText = document.getElementById('bgText');
+        const chars = ['L', 'O', 'V', 'E', 'U', 'I', 'D']; // 图中出现的字母
+        const columns = 20; // 列数
+        const rows = 100; // 行数
+
+        // 填充背景文字
+        for (let i = 0; i < columns; i++) {
+            const column = document.createElement('div');
+            column.className = 'bg-text-column';
+            
+            for (let j = 0; j < rows; j++) {
+                const char = document.createElement('span');
+                char.textContent = chars[Math.floor(Math.random() * chars.length)];
+                column.appendChild(char);
+            }
+            bgText.appendChild(column);
+        }
+
+        // 添加点击效果
+        document.addEventListener('click', function(e) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.left = e.pageX + 'px';
+            heart.style.top = e.pageY + 'px';
+            heart.style.fontSize = '40px'; // 增大了点击产生的爱心
+            heart.style.color = '#ff69b4';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '15';
+            heart.style.animation = 'floatUp 1.5s ease-out forwards';
+            heart.style.textShadow = '0 0 10px #ff1493';
+            
+            document.body.appendChild(heart);
+            
+            // 移除元素
+            setTimeout(() => {
+                heart.remove();
+            }, 1500);
+        });
+
+        // 添加浮动动画
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes floatUp {
+                0% {
+                    transform: translateY(0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-150px) scale(0.3);
+                    opacity: 0;
+                }
+            }
+            @keyframes heartbeat {
+                0%, 100% { transform: translate(-50%, -50%) scale(1); }
+                25% { transform: translate(-50%, -50%) scale(1.05); }
+                50% { transform: translate(-50%, -50%) scale(1); }
+                75% { transform: translate(-50%, -50%) scale(1.03); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
